@@ -1,0 +1,28 @@
+# Python bytecode & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Environment secrets
+.env
+*.pem
+*.key
+
+# Optional large Power BI local cache / Oracle logs
+*.log
+*.bad
+*.dsc
+powerbi/*.pbix.bak

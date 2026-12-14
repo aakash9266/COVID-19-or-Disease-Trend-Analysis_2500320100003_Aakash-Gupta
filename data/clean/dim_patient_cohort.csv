@@ -1,0 +1,46 @@
+cohort_id,age_group,biological_sex,comorbidity_tier,risk_score_band,socioeconomic_index
+COH-001,0-17,Female,None,Low,Tier 1 - High Access
+COH-002,0-17,Female,Moderate (1-2),Low,Tier 2 - Moderate Access
+COH-003,0-17,Female,High (3+),Medium,Tier 3 - Underserved
+COH-004,0-17,Male,None,Low,Tier 1 - High Access
+COH-005,0-17,Male,Moderate (1-2),Low,Tier 2 - Moderate Access
+COH-006,0-17,Male,High (3+),Medium,Tier 3 - Underserved
+COH-007,0-17,Other/Not Specified,None,Low,Tier 1 - High Access
+COH-008,0-17,Other/Not Specified,Moderate (1-2),Low,Tier 2 - Moderate Access
+COH-009,0-17,Other/Not Specified,High (3+),Medium,Tier 3 - Underserved
+COH-010,18-34,Female,None,Low,Tier 1 - High Access
+COH-011,18-34,Female,Moderate (1-2),Low,Tier 2 - Moderate Access
+COH-012,18-34,Female,High (3+),Medium,Tier 3 - Underserved
+COH-013,18-34,Male,None,Low,Tier 1 - High Access
+COH-014,18-34,Male,Moderate (1-2),Low,Tier 2 - Moderate Access
+COH-015,18-34,Male,High (3+),Medium,Tier 3 - Underserved
+COH-016,18-34,Other/Not Specified,None,Low,Tier 1 - High Access
+COH-017,18-34,Other/Not Specified,Moderate (1-2),Low,Tier 2 - Moderate Access
+COH-018,18-34,Other/Not Specified,High (3+),Medium,Tier 3 - Underserved
+COH-019,35-49,Female,None,Low,Tier 1 - High Access
+COH-020,35-49,Female,Moderate (1-2),Medium,Tier 2 - Moderate Access
+COH-021,35-49,Female,High (3+),High,Tier 3 - Underserved
+COH-022,35-49,Male,None,Low,Tier 1 - High Access
+COH-023,35-49,Male,Moderate (1-2),Medium,Tier 2 - Moderate Access
+COH-024,35-49,Male,High (3+),High,Tier 3 - Underserved
+COH-025,35-49,Other/Not Specified,None,Low,Tier 1 - High Access
+COH-026,35-49,Other/Not Specified,Moderate (1-2),Medium,Tier 2 - Moderate Access
+COH-027,35-49,Other/Not Specified,High (3+),High,Tier 3 - Underserved
+COH-028,50-64,Female,None,Medium,Tier 1 - High Access
+COH-029,50-64,Female,Moderate (1-2),High,Tier 2 - Moderate Access
+COH-030,50-64,Female,High (3+),Critical,Tier 3 - Underserved
+COH-031,50-64,Male,None,Medium,Tier 1 - High Access
+COH-032,50-64,Male,Moderate (1-2),High,Tier 2 - Moderate Access
+COH-033,50-64,Male,High (3+),Critical,Tier 3 - Underserved
+COH-034,50-64,Other/Not Specified,None,Medium,Tier 1 - High Access
+COH-035,50-64,Other/Not Specified,Moderate (1-2),High,Tier 2 - Moderate Access
+COH-036,50-64,Other/Not Specified,High (3+),Critical,Tier 3 - Underserved
+COH-037,65+,Female,None,High,Tier 1 - High Access
+COH-038,65+,Female,Moderate (1-2),Critical,Tier 2 - Moderate Access
+COH-039,65+,Female,High (3+),Critical,Tier 3 - Underserved
+COH-040,65+,Male,None,High,Tier 1 - High Access
+COH-041,65+,Male,Moderate (1-2),Critical,Tier 2 - Moderate Access
+COH-042,65+,Male,High (3+),Critical,Tier 3 - Underserved
+COH-043,65+,Other/Not Specified,None,High,Tier 1 - High Access
+COH-044,65+,Other/Not Specified,Moderate (1-2),Critical,Tier 2 - Moderate Access
+COH-045,65+,Other/Not Specified,High (3+),Critical,Tier 3 - Underserved

@@ -1,0 +1,26 @@
+testing_log_id,log_date,facility_id,variant_id,tests_conducted,positive_tests,icu_beds_occupied,staff_on_duty,quarantine_reason
+TEST-000273,2024-01-12,FAC-999,VAR-02,269,25,40,58,Orphan facility_id or variant_id in daily testing log
+TEST-000529,2024-01-23,FAC-999,VAR-05,320,39,62,61,Orphan facility_id or variant_id in daily testing log
+TEST-000537,2024-01-23,FAC-999,VAR-05,282,43,49,58,Orphan facility_id or variant_id in daily testing log
+TEST-000633,2024-01-27,FAC-999,VAR-01,186,18,45,49,Orphan facility_id or variant_id in daily testing log
+TEST-001519,2024-03-04,FAC-999,VAR-01,126,8,19,26,Orphan facility_id or variant_id in daily testing log
+TEST-002771,2024-04-25,FAC-999,VAR-01,67,4,14,20,Orphan facility_id or variant_id in daily testing log
+TEST-002855,2024-04-28,FAC-999,VAR-01,53,1,12,23,Orphan facility_id or variant_id in daily testing log
+TEST-002984,2024-05-04,FAC-999,VAR-01,34,2,7,14,Orphan facility_id or variant_id in daily testing log
+TEST-003068,2024-05-07,FAC-999,VAR-02,53,1,9,16,Orphan facility_id or variant_id in daily testing log
+TEST-003438,2024-05-23,FAC-999,VAR-01,105,11,19,34,Orphan facility_id or variant_id in daily testing log
+TEST-005290,2024-08-08,FAC-999,VAR-02,160,16,26,37,Orphan facility_id or variant_id in daily testing log
+TEST-006075,2024-09-10,FAC-999,VAR-02,78,5,11,21,Orphan facility_id or variant_id in daily testing log
+TEST-006681,2024-10-05,FAC-999,VAR-03,112,3,23,50,Orphan facility_id or variant_id in daily testing log
+TEST-006783,2024-10-09,FAC-999,VAR-04,66,1,11,18,Orphan facility_id or variant_id in daily testing log
+TEST-006970,2024-10-17,FAC-999,VAR-03,114,9,20,36,Orphan facility_id or variant_id in daily testing log
+TEST-007974,2024-11-28,FAC-999,VAR-05,154,12,23,34,Orphan facility_id or variant_id in daily testing log
+TEST-008147,2024-12-05,FAC-999,VAR-06,102,10,16,26,Orphan facility_id or variant_id in daily testing log
+TEST-008713,2024-12-29,FAC-999,VAR-03,192,23,43,53,Orphan facility_id or variant_id in daily testing log
+TEST-010663,2025-03-20,FAC-999,VAR-04,76,2,15,26,Orphan facility_id or variant_id in daily testing log
+TEST-010929,2025-03-31,FAC-999,VAR-01,194,6,32,58,Orphan facility_id or variant_id in daily testing log
+TEST-012332,2025-05-28,FAC-999,VAR-02,46,1,7,14,Orphan facility_id or variant_id in daily testing log
+TEST-012871,2025-06-20,FAC-999,VAR-02,94,4,13,21,Orphan facility_id or variant_id in daily testing log
+TEST-014227,2025-08-15,FAC-999,VAR-03,99,6,13,20,Orphan facility_id or variant_id in daily testing log
+TEST-014573,2025-08-30,FAC-999,VAR-03,150,11,39,55,Orphan facility_id or variant_id in daily testing log
+TEST-014849,2025-09-10,FAC-999,VAR-03,192,11,39,65,Orphan facility_id or variant_id in daily testing log

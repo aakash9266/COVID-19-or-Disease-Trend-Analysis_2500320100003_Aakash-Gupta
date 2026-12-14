@@ -1,0 +1,22 @@
+issue,rule_applied,source_file,rows_affected
+duplicate_case_records,Trimmed case_id whitespace; retained first record prioritizing ISO report_date and non-null outcome_date,raw_cases.csv,180
+orphan_foreign_keys_cases,Moved records failing dimension FK lookup to data/clean/quarantined_cases.csv,raw_cases.csv,60
+missing_transmission_channel,Mapped blank transmission_channel to 'Unknown' without dropping case,raw_cases.csv,137
+inconsistent_channel_labels,Trimmed whitespace and normalized casing/spelling to 5 canonical channels,raw_cases.csv,180
+invalid_transmission_channel,"Mapped unrecognized codes (e.g. UNKNOWN_CODE, ERR_99) to 'Unknown'",raw_cases.csv,75
+inconsistent_status_labels,"Normalized case, spaces, and hyphens to 5 canonical case_status values",raw_cases.csv,138
+inconsistent_boolean_flag_encoding,Standardized Y/N/Yes/No/True/False/1/0 across flag columns into integer 0/1,raw_cases.csv,396
+non_standard_report_date_format,Parsed YYYY/MM/DD and DD-Mon-YYYY strings to standardized ISO YYYY-MM-DD,raw_cases.csv,218
+outcome_date_earlier_than_report_date,Nullified corrupted outcome_date and recovery_days where outcome_date < report_date (retained case record),raw_cases.csv,65
+missing_viral_load_ct,"Preserved missing viral_load_ct as NULL (excluded from Ct averages, never zero-filled)",raw_cases.csv,239
+impossible_viral_load_ct,"Nullified viral_load_ct values outside valid PCR range [10.0, 42.0]",raw_cases.csv,90
+missing_symptom_severity_score,Preserved missing symptom_severity_score as NULL,raw_cases.csv,149
+impossible_symptom_severity,"Nullified symptom_severity_score values outside valid scale [1.0, 10.0]",raw_cases.csv,50
+impossible_treatment_cost,"Nullified negative or extreme outlier (> $250,000) treatment_cost_usd values",raw_cases.csv,55
+negative_length_of_stay_days,Nullified negative/zero length_of_stay_days (never coerced to 0),raw_cases.csv,44
+legitimate_empty_los_non_hospitalized,Verified & retained NULL length_of_stay_days for non-hospitalized cases (not treated as error),raw_cases.csv,12883
+legitimate_empty_outcome_unresolved,Verified & retained NULL outcome_date & recovery_days for active/lost cases (excluded from CFR denominator),raw_cases.csv,549
+duplicate_testing_logs,Removed duplicate testing_log_id records keeping first entry,raw_daily_testing.csv,70
+orphan_foreign_keys_testing,Moved orphan daily testing logs to data/clean/quarantined_testing.csv,raw_daily_testing.csv,25
+negative_tests_conducted,Nullified tests_conducted and positive_tests where tests_conducted < 0 (preserved ICU capacity row),raw_daily_testing.csv,35
+positive_tests_exceeds_conducted,Nullified corrupted test counts where positive_tests > tests_conducted,raw_daily_testing.csv,40

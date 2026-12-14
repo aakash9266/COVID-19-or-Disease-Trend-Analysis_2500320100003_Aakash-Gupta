@@ -1,0 +1,68 @@
+Table Name,Column Name,Data Type,Key / Nullability,Description,Example Value,Validation Rule
+DIM_DATE,date_key,NUMBER(8),PK | NOT NULL,Surrogate integer date key in YYYYMMDD format,20240115,Must be valid 8-digit YYYYMMDD integer
+DIM_DATE,full_date,DATE,NOT NULL,Calendar date in ISO YYYY-MM-DD format,2024-01-15,Valid date between 2023-12-01 and 2026-01-31
+DIM_DATE,year,NUMBER(4),NOT NULL,Calendar year,2024,BETWEEN 2023 AND 2026
+DIM_DATE,quarter,VARCHAR2(7),NOT NULL,Year and calendar quarter label,2024-Q1,Matches YYYY-Q[1-4]
+DIM_DATE,month_num,NUMBER(2),NOT NULL,Calendar month number (1-12),1,BETWEEN 1 AND 12
+DIM_DATE,month_name,VARCHAR2(15),NOT NULL,Full English month name,January,Valid month name
+DIM_DATE,week_of_year,NUMBER(2),NOT NULL,ISO calendar week number (1-53),3,BETWEEN 1 AND 53
+DIM_DATE,day_of_week,VARCHAR2(10),NOT NULL,Day name of the week,Monday,Monday through Sunday
+DIM_DATE,is_weekend,NUMBER(1),NOT NULL,Weekend indicator flag (1=Sat/Sun 0=Weekday),0,IN (0 1)
+DIM_DATE,epi_season,VARCHAR2(25),NOT NULL,Respiratory epidemiological season label,Winter Surge,IN (Winter Surge Spring Transition Summer Lull Autumn Wave)
+DIM_REGION_FACILITY,facility_id,VARCHAR2(10),PK | NOT NULL,Unique sentinel facility identifier,FAC-001,Matches FAC-### and non-null
+DIM_REGION_FACILITY,facility_name,VARCHAR2(100),NOT NULL,Full name of the sentinel hospital or clinic,North Metro Tertiary Hospital,Non-empty string
+DIM_REGION_FACILITY,facility_type,VARCHAR2(50),NOT NULL,Facility clinical classification,Tertiary Hospital,Valid facility type category
+DIM_REGION_FACILITY,region_name,VARCHAR2(30),NOT NULL,National public health surveillance region,North,IN (North South East West Central Coastal)
+DIM_REGION_FACILITY,state_province,VARCHAR2(40),NOT NULL,Province or state jurisdiction,Northern Province,Non-empty string
+DIM_REGION_FACILITY,urban_rural_tier,VARCHAR2(20),NOT NULL,Urbanicity classification of facility catchment,Metro,IN (Metro Urban Semi-Urban Rural)
+DIM_REGION_FACILITY,catchment_population,NUMBER(10),NOT NULL,Estimated population served by facility,378000,> 0
+DIM_REGION_FACILITY,icu_bed_capacity,NUMBER(5),NOT NULL,Total staffed ICU beds available at facility,72,> 0
+DIM_REGION_FACILITY,lead_epidemiologist,VARCHAR2(60),NOT NULL,Assigned surveillance lead coordinator,Dr. Elena Rostova,Non-empty string
+DIM_PATHOGEN_VARIANT,variant_id,VARCHAR2(10),PK | NOT NULL,Unique pathogen variant identifier,VAR-01,Matches VAR-##
+DIM_PATHOGEN_VARIANT,disease_name,VARCHAR2(30),NOT NULL,Primary respiratory disease category,COVID-19,IN (COVID-19 Influenza-A RSV)
+DIM_PATHOGEN_VARIANT,variant_name,VARCHAR2(40),NOT NULL,Human-readable pathogen strain or subvariant,Omicron JN.1,Non-empty string
+DIM_PATHOGEN_VARIANT,variant_lineage,VARCHAR2(30),NOT NULL,Standardized genomic or antigenic lineage code,JN.1,Non-empty string
+DIM_PATHOGEN_VARIANT,transmissibility_index,NUMBER(5,2),NOT NULL,Relative transmission multiplier (>1.0 indicates higher spread),1.18,> 0
+DIM_PATHOGEN_VARIANT,severity_weight,NUMBER(5,2),NOT NULL,Relative clinical severity multiplier,1.05,> 0
+DIM_PATHOGEN_VARIANT,emergence_quarter,VARCHAR2(10),NOT NULL,Quarter when strain became prominent in surveillance,2024-Q1,Matches YYYY-Q[1-4]
+DIM_PATIENT_COHORT,cohort_id,VARCHAR2(10),PK | NOT NULL,Anonymized demographic and comorbidity cohort ID,COH-001,Matches COH-###
+DIM_PATIENT_COHORT,age_group,VARCHAR2(15),NOT NULL,Standardized patient age bracket,65+,IN (0-17 18-34 35-49 50-64 65+)
+DIM_PATIENT_COHORT,biological_sex,VARCHAR2(25),NOT NULL,Reported biological sex for fairness monitoring only,Female,IN (Female Male Other/Not Specified)
+DIM_PATIENT_COHORT,comorbidity_tier,VARCHAR2(25),NOT NULL,Baseline chronic condition burden tier,High (3+),IN (None Moderate (1-2) High (3+))
+DIM_PATIENT_COHORT,risk_score_band,VARCHAR2(15),NOT NULL,Composite demographic vulnerability tier,Critical,IN (Low Medium High Critical)
+DIM_PATIENT_COHORT,socioeconomic_index,VARCHAR2(35),NOT NULL,Area-level healthcare access tier,Tier 1 - High Access,Valid access tier label
+DIM_VACCINATION_STATUS,vax_status_id,VARCHAR2(10),PK | NOT NULL,Unique immunization status identifier,VAX-04,Matches VAX-##
+DIM_VACCINATION_STATUS,vaccination_tier,VARCHAR2(25),NOT NULL,Immunization coverage category,Boosted,IN (Unvaccinated Partial Fully Vaccinated Boosted)
+DIM_VACCINATION_STATUS,doses_received,NUMBER(2),NOT NULL,Standardized vaccine doses completed,3,BETWEEN 0 AND 5
+DIM_VACCINATION_STATUS,booster_flag,CHAR(1),NOT NULL,Booster dose received flag (Y/N),Y,IN (Y N)
+DIM_VACCINATION_STATUS,protection_factor,NUMBER(4,2),NOT NULL,Modeled relative protection coefficient (0.00-1.00),0.78,BETWEEN 0 AND 1
+FACT_DISEASE_CASES,case_id,VARCHAR2(15),PK | NOT NULL,Unique de-identified surveillance case identifier,CASE-000001,Unique after trimming & deduplication
+FACT_DISEASE_CASES,report_date_key,NUMBER(8),FK (DIM_DATE) | NOT NULL,Date key when laboratory case was reported,20240115,Must exist in DIM_DATE.date_key
+FACT_DISEASE_CASES,onset_date_key,NUMBER(8),FK (DIM_DATE) | NOT NULL,Date key of initial symptom onset,20240112,Must exist in DIM_DATE.date_key and <= report_date_key
+FACT_DISEASE_CASES,outcome_date_key,NUMBER(8),FK (DIM_DATE) | NULLABLE,Date key of clinical resolution (NULL if active/lost),20240124,NULL for unresolved or >= report_date_key
+FACT_DISEASE_CASES,report_date,DATE,NOT NULL,Standardized case report date,2024-01-15,ISO YYYY-MM-DD
+FACT_DISEASE_CASES,onset_date,DATE,NOT NULL,Standardized symptom onset date,2024-01-12,ISO YYYY-MM-DD and <= report_date
+FACT_DISEASE_CASES,outcome_date,DATE,NULLABLE,Standardized outcome resolution date (legitimately NULL if active),2024-01-24,NULL if unresolved; else >= report_date
+FACT_DISEASE_CASES,facility_id,VARCHAR2(10),FK (DIM_REGION_FACILITY) | NOT NULL,Reporting sentinel facility identifier,FAC-001,Must exist in DIM_REGION_FACILITY
+FACT_DISEASE_CASES,variant_id,VARCHAR2(10),FK (DIM_PATHOGEN_VARIANT) | NOT NULL,Identified pathogen variant identifier,VAR-01,Must exist in DIM_PATHOGEN_VARIANT
+FACT_DISEASE_CASES,cohort_id,VARCHAR2(10),FK (DIM_PATIENT_COHORT) | NOT NULL,Patient demographic/comorbidity cohort identifier,COH-012,Must exist in DIM_PATIENT_COHORT
+FACT_DISEASE_CASES,vax_status_id,VARCHAR2(10),FK (DIM_VACCINATION_STATUS) | NOT NULL,Patient vaccination status identifier,VAX-03,Must exist in DIM_VACCINATION_STATUS
+FACT_DISEASE_CASES,transmission_channel,VARCHAR2(30),NOT NULL,Standardized suspected exposure setting,Household,IN (Household Workplace/School Community/Transit Healthcare-Associated Travel-Imported Unknown)
+FACT_DISEASE_CASES,case_status,VARCHAR2(30),NOT NULL,Current clinical lifecycle status of the case,Recovered,IN (Recovered Deceased Hospitalized_Active Home_Isolation_Active Lost_to_Followup)
+FACT_DISEASE_CASES,symptom_severity_score,NUMBER(4,1),NULLABLE,Clinical symptom severity index (1.0=mild to 10.0=critical),6.4,NULL or BETWEEN 1.0 AND 10.0
+FACT_DISEASE_CASES,viral_load_ct,NUMBER(4,1),NULLABLE,PCR Cycle Threshold (lower indicates higher viral load),21.5,NULL or BETWEEN 10.0 AND 42.0
+FACT_DISEASE_CASES,is_hospitalized,NUMBER(1),NOT NULL,Inpatient hospital admission flag (1=Yes 0=No),1,IN (0 1)
+FACT_DISEASE_CASES,is_icu_admitted,NUMBER(1),NOT NULL,Intensive care unit admission flag (1=Yes 0=No),0,IN (0 1); 0 if is_hospitalized=0
+FACT_DISEASE_CASES,is_deceased,NUMBER(1),NOT NULL,Mortality outcome flag (1=Deceased 0=Otherwise),0,IN (0 1); matches case_status='Deceased'
+FACT_DISEASE_CASES,length_of_stay_days,NUMBER(5,1),NULLABLE,Inpatient hospital stay in days (NULL if not hospitalized),7.0,NULL if not hospitalized/active; else > 0
+FACT_DISEASE_CASES,recovery_days,NUMBER(5,1),NULLABLE,Days from symptom onset to resolution (NULL if unresolved),12.0,NULL if unresolved; else > 0
+FACT_DISEASE_CASES,treatment_cost_usd,NUMBER(10,2),NULLABLE,Estimated episode clinical care cost in USD,11450.50,NULL if invalid/missing; else >= 0 AND <= 250000
+FACT_DAILY_TESTING,testing_log_id,VARCHAR2(15),PK | NOT NULL,Unique daily facility testing log identifier,TEST-000001,Unique after deduplication
+FACT_DAILY_TESTING,log_date_key,NUMBER(8),FK (DIM_DATE) | NOT NULL,Date key for the daily testing summary,20240115,Must exist in DIM_DATE.date_key
+FACT_DAILY_TESTING,log_date,DATE,NOT NULL,Calendar date of daily testing summary,2024-01-15,ISO YYYY-MM-DD
+FACT_DAILY_TESTING,facility_id,VARCHAR2(10),FK (DIM_REGION_FACILITY) | NOT NULL,Reporting sentinel facility identifier,FAC-001,Must exist in DIM_REGION_FACILITY
+FACT_DAILY_TESTING,variant_id,VARCHAR2(10),FK (DIM_PATHOGEN_VARIANT) | NOT NULL,Predominant circulating variant on log date,VAR-01,Must exist in DIM_PATHOGEN_VARIANT
+FACT_DAILY_TESTING,tests_conducted,NUMBER(8),NULLABLE,Total diagnostic PCR/antigen tests run on date,185,NULL if invalid; else >= 0
+FACT_DAILY_TESTING,positive_tests,NUMBER(8),NULLABLE,Total positive tests recorded on date,24,NULL if invalid; else >= 0 AND <= tests_conducted
+FACT_DAILY_TESTING,icu_beds_occupied,NUMBER(5),NOT NULL,Count of ICU beds occupied at facility on date,28,>= 0
+FACT_DAILY_TESTING,staff_on_duty,NUMBER(5),NOT NULL,Clinical surveillance and critical care staff on duty,45,> 0

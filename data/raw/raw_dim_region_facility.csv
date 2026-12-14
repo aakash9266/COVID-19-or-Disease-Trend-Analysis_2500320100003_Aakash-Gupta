@@ -1,0 +1,25 @@
+facility_id,facility_name,facility_type,region_name,state_province,urban_rural_tier,catchment_population,icu_bed_capacity,lead_epidemiologist
+FAC-001,North Metro Tertiary Hospital,Tertiary Hospital,North,Northern Province,Metro,399000,72,Dr. Elena Rostova
+FAC-002,North Urban Regional Medical Center,Regional Medical Center,North,Northern Province,Urban,273000,50,Dr. Marcus Vance
+FAC-003,North Semi-Urban Community General Hospital,Community General Hospital,North,Northern Province,Semi-Urban,130500,22,Dr. Elena Rostova
+FAC-004,North Rural Sentinel District Clinic,Sentinel District Clinic,North,Northern Province,Rural,75000,14,Dr. Marcus Vance
+FAC-005,South Metro Tertiary Hospital,Tertiary Hospital,South,Southern Province,Metro,378000,76,Dr. Priya Nair
+FAC-006,South Urban Regional Medical Center,Regional Medical Center,South,Southern Province,Urban,260000,42,Dr. Carlos Mendez
+FAC-007,South Semi-Urban Community General Hospital,Community General Hospital,South,Southern Province,Semi-Urban,159500,26,Dr. Priya Nair
+FAC-008,South Rural Sentinel District Clinic,Sentinel District Clinic,South,Southern Province,Rural,71250,18,Dr. Carlos Mendez
+FAC-009,East Metro Tertiary Hospital,Tertiary Hospital,East,Eastern Province,Metro,462000,68,Dr. Wei Chen
+FAC-010,East Urban Regional Medical Center,Regional Medical Center,East,Eastern Province,Urban,247000,46,Dr. Hannah Kim
+FAC-011,East Semi-Urban Community General Hospital,Community General Hospital,East,Eastern Province,Semi-Urban,152250,30,Dr. Wei Chen
+FAC-012,East Rural Sentinel District Clinic,Sentinel District Clinic,East,Eastern Province,Rural,67500,10,Dr. Hannah Kim
+FAC-013,West Metro Tertiary Hospital,Tertiary Hospital,West,Western Province,Metro,441000,72,Dr. Samuel Okafor
+FAC-014,West Urban Regional Medical Center,Regional Medical Center,West,Western Province,Urban,234000,50,Dr. Claire Bennett
+FAC-015,West Semi-Urban Community General Hospital,Community General Hospital,West,Western Province,Semi-Urban,145000,22,Dr. Samuel Okafor
+FAC-016,West Rural Sentinel District Clinic,Sentinel District Clinic,West,Western Province,Rural,82500,14,Dr. Claire Bennett
+FAC-017,Central Metro Tertiary Hospital,Tertiary Hospital,Central,Central Plateau,Metro,420000,76,Dr. Arjun Mehta
+FAC-018,Central Urban Regional Medical Center,Regional Medical Center,Central,Central Plateau,Urban,286000,42,Dr. Sofia Rossi
+FAC-019,Central Semi-Urban Community General Hospital,Community General Hospital,Central,Central Plateau,Semi-Urban,137750,26,Dr. Arjun Mehta
+FAC-020,Central Rural Sentinel District Clinic,Sentinel District Clinic,Central,Central Plateau,Rural,78750,18,Dr. Sofia Rossi
+FAC-021,Coastal Metro Tertiary Hospital,Tertiary Hospital,Coastal,Coastal Belt,Metro,399000,68,Dr. Liam Brooks
+FAC-022,Coastal Urban Regional Medical Center,Regional Medical Center,Coastal,Coastal Belt,Urban,273000,46,Dr. Fatima Al-Zahra
+FAC-023,Coastal Semi-Urban Community General Hospital,Community General Hospital,Coastal,Coastal Belt,Semi-Urban,130500,30,Dr. Liam Brooks
+FAC-024,Coastal Rural Sentinel District Clinic,Sentinel District Clinic,Coastal,Coastal Belt,Rural,75000,10,Dr. Fatima Al-Zahra

@@ -1,0 +1,19 @@
+{
+  "fact_disease_cases": {
+    "original_rows": 15180,
+    "cleaned_rows": 14940,
+    "duplicates_removed": 180,
+    "quarantined_orphan_rows": 60,
+    "missing_values_observed_non_key": 525,
+    "invalid_or_inconsistent_values_remediated": 1311,
+    "legitimate_nulls_retained_los": 12883,
+    "legitimate_nulls_retained_unresolved": 549
+  },
+  "fact_daily_testing": {
+    "original_rows": 17614,
+    "cleaned_rows": 17519,
+    "duplicates_removed": 70,
+    "quarantined_orphan_rows": 25,
+    "invalid_test_count_rows_nullified": 75
+  }
+}

@@ -1,0 +1,100 @@
+erDiagram
+    DIM_DATE ||--o{ FACT_DISEASE_CASES : "report_date_key"
+    DIM_DATE ||--o{ FACT_DISEASE_CASES : "onset_date_key"
+    DIM_DATE ||--o{ FACT_DISEASE_CASES : "outcome_date_key (nullable)"
+    DIM_REGION_FACILITY ||--o{ FACT_DISEASE_CASES : "facility_id"
+    DIM_PATHOGEN_VARIANT ||--o{ FACT_DISEASE_CASES : "variant_id"
+    DIM_PATIENT_COHORT ||--o{ FACT_DISEASE_CASES : "cohort_id"
+    DIM_VACCINATION_STATUS ||--o{ FACT_DISEASE_CASES : "vax_status_id"
+
+    DIM_DATE ||--o{ FACT_DAILY_TESTING : "log_date_key"
+    DIM_REGION_FACILITY ||--o{ FACT_DAILY_TESTING : "facility_id"
+    DIM_PATHOGEN_VARIANT ||--o{ FACT_DAILY_TESTING : "variant_id"
+
+    DIM_DATE {
+        NUMBER date_key PK
+        DATE full_date
+        NUMBER year
+        VARCHAR2 quarter
+        NUMBER month_num
+        VARCHAR2 month_name
+        NUMBER week_of_year
+        VARCHAR2 day_of_week
+        NUMBER is_weekend
+        VARCHAR2 epi_season
+    }
+
+    DIM_REGION_FACILITY {
+        VARCHAR2 facility_id PK
+        VARCHAR2 facility_name
+        VARCHAR2 facility_type
+        VARCHAR2 region_name
+        VARCHAR2 state_province
+        VARCHAR2 urban_rural_tier
+        NUMBER catchment_population
+        NUMBER icu_bed_capacity
+        VARCHAR2 lead_epidemiologist
+    }
+
+    DIM_PATHOGEN_VARIANT {
+        VARCHAR2 variant_id PK
+        VARCHAR2 disease_name
+        VARCHAR2 variant_name
+        VARCHAR2 variant_lineage
+        NUMBER transmissibility_index
+        NUMBER severity_weight
+        VARCHAR2 emergence_quarter
+    }
+
+    DIM_PATIENT_COHORT {
+        VARCHAR2 cohort_id PK
+        VARCHAR2 age_group
+        VARCHAR2 biological_sex
+        VARCHAR2 comorbidity_tier
+        VARCHAR2 risk_score_band
+        VARCHAR2 socioeconomic_index
+    }
+
+    DIM_VACCINATION_STATUS {
+        VARCHAR2 vax_status_id PK
+        VARCHAR2 vaccination_tier
+        NUMBER doses_received
+        CHAR booster_flag
+        NUMBER protection_factor
+    }
+
+    FACT_DISEASE_CASES {
+        VARCHAR2 case_id PK
+        NUMBER report_date_key FK
+        NUMBER onset_date_key FK
+        NUMBER outcome_date_key FK
+        DATE report_date
+        DATE onset_date
+        DATE outcome_date
+        VARCHAR2 facility_id FK
+        VARCHAR2 variant_id FK
+        VARCHAR2 cohort_id FK
+        VARCHAR2 vax_status_id FK
+        VARCHAR2 transmission_channel
+        VARCHAR2 case_status
+        NUMBER symptom_severity_score
+        NUMBER viral_load_ct
+        NUMBER is_hospitalized
+        NUMBER is_icu_admitted
+        NUMBER is_deceased
+        NUMBER length_of_stay_days
+        NUMBER recovery_days
+        NUMBER treatment_cost_usd
+    }
+
+    FACT_DAILY_TESTING {
+        VARCHAR2 testing_log_id PK
+        NUMBER log_date_key FK
+        DATE log_date
+        VARCHAR2 facility_id FK
+        VARCHAR2 variant_id FK
+        NUMBER tests_conducted
+        NUMBER positive_tests
+        NUMBER icu_beds_occupied
+        NUMBER staff_on_duty
+    }

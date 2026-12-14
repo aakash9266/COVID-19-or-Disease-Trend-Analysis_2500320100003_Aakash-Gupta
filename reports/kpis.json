@@ -1,0 +1,307 @@
+{
+  "metadata": {
+    "source": "Synthetic ANPHSN Surveillance Clean Dataset (data/clean/)",
+    "date_window": "2024-01-01 to 2025-12-31",
+    "disclaimer": "Analytics computed strictly on synthetic data; not clinical guidance."
+  },
+  "headline_kpis": {
+    "total_confirmed_cases": 14940,
+    "hospitalized_cases": 2057,
+    "hospitalization_rate_pct": 13.77,
+    "icu_admitted_cases": 456,
+    "icu_rate_among_hospitalized_pct": 22.17,
+    "icu_rate_overall_pct": 3.05,
+    "resolved_cases": 14391,
+    "unresolved_active_or_lost_cases": 549,
+    "recovered_cases": 14167,
+    "deceased_cases": 224,
+    "resolved_case_fatality_rate_pct": 1.56,
+    "resolved_recovery_rate_pct": 98.44,
+    "total_tests_conducted": 2089192,
+    "total_positive_tests": 160612,
+    "test_positivity_rate_pct": 7.69,
+    "avg_length_of_stay_days": 8.06,
+    "median_length_of_stay_days": 8.0,
+    "avg_recovery_days": 9.97,
+    "median_recovery_days": 10.0,
+    "avg_viral_load_ct": 25.91,
+    "avg_treatment_cost_usd": 2054.22,
+    "median_treatment_cost_usd": 189.05,
+    "catchment_population_total": 5377500,
+    "incidence_per_100k_population": 277.82,
+    "top_variant_name": "COVID-19 - Omicron XEC",
+    "top_variant_cases": 4233,
+    "top_variant_share_pct": 28.33,
+    "peak_7d_rolling_daily_cases": 48.29,
+    "peak_7d_rolling_date": "2025-01-11",
+    "peak_month": "2025-01",
+    "peak_month_cases": 1328,
+    "latest_month": "2025-12",
+    "latest_month_cases": 1017,
+    "latest_mom_change_pct": 22.38,
+    "highest_mom_growth_month": "2024-12",
+    "highest_mom_growth_pct": 104.33
+  },
+  "vaccination_breakdown": {
+    "Boosted": {
+      "cases": 3624,
+      "hospitalization_rate_pct": 10.65,
+      "resolved_cfr_pct": 1.0,
+      "avg_severity": 3.57
+    },
+    "Fully Vaccinated": {
+      "cases": 5548,
+      "hospitalization_rate_pct": 10.0,
+      "resolved_cfr_pct": 0.99,
+      "avg_severity": 3.72
+    },
+    "Partial": {
+      "cases": 2684,
+      "hospitalization_rate_pct": 14.87,
+      "resolved_cfr_pct": 1.77,
+      "avg_severity": 4.2
+    },
+    "Unvaccinated": {
+      "cases": 3084,
+      "hospitalization_rate_pct": 23.25,
+      "resolved_cfr_pct": 3.03,
+      "avg_severity": 4.8
+    }
+  },
+  "age_group_breakdown": {
+    "0-17": {
+      "cases": 2702,
+      "hospitalization_rate_pct": 7.11,
+      "resolved_cfr_pct": 0.46,
+      "avg_los_days": 6.18,
+      "median_los_days": 6.0
+    },
+    "18-34": {
+      "cases": 2602,
+      "hospitalization_rate_pct": 4.69,
+      "resolved_cfr_pct": 0.28,
+      "avg_los_days": 6.06,
+      "median_los_days": 6.0
+    },
+    "35-49": {
+      "cases": 3292,
+      "hospitalization_rate_pct": 8.29,
+      "resolved_cfr_pct": 0.79,
+      "avg_los_days": 6.23,
+      "median_los_days": 6.0
+    },
+    "50-64": {
+      "cases": 3422,
+      "hospitalization_rate_pct": 16.86,
+      "resolved_cfr_pct": 1.34,
+      "avg_los_days": 7.93,
+      "median_los_days": 8.0
+    },
+    "65+": {
+      "cases": 2922,
+      "hospitalization_rate_pct": 30.56,
+      "resolved_cfr_pct": 4.83,
+      "avg_los_days": 9.41,
+      "median_los_days": 9.0
+    }
+  },
+  "region_breakdown": {
+    "Central": {
+      "cases": 1992,
+      "catchment_population": 922500,
+      "incidence_per_100k": 215.93,
+      "hospitalization_rate_pct": 14.51,
+      "test_positivity_rate_pct": 7.68
+    },
+    "Coastal": {
+      "cases": 3182,
+      "catchment_population": 877500,
+      "incidence_per_100k": 362.62,
+      "hospitalization_rate_pct": 14.05,
+      "test_positivity_rate_pct": 7.69
+    },
+    "East": {
+      "cases": 2354,
+      "catchment_population": 928750,
+      "incidence_per_100k": 253.46,
+      "hospitalization_rate_pct": 14.53,
+      "test_positivity_rate_pct": 7.68
+    },
+    "North": {
+      "cases": 3042,
+      "catchment_population": 877500,
+      "incidence_per_100k": 346.67,
+      "hospitalization_rate_pct": 12.79,
+      "test_positivity_rate_pct": 7.65
+    },
+    "South": {
+      "cases": 1997,
+      "catchment_population": 868750,
+      "incidence_per_100k": 229.87,
+      "hospitalization_rate_pct": 13.42,
+      "test_positivity_rate_pct": 7.72
+    },
+    "West": {
+      "cases": 2373,
+      "catchment_population": 902500,
+      "incidence_per_100k": 262.94,
+      "hospitalization_rate_pct": 13.57,
+      "test_positivity_rate_pct": 7.72
+    }
+  },
+  "top_5_positivity_facilities": [
+    {
+      "facility_id": "FAC-024",
+      "facility_name": "Coastal Rural Sentinel District Clinic",
+      "region_name": "Coastal",
+      "urban_rural_tier": "Rural",
+      "tests": 34641.0,
+      "positives": 2705.0,
+      "positivity_pct": 7.81
+    },
+    {
+      "facility_id": "FAC-013",
+      "facility_name": "West Metro Tertiary Hospital",
+      "region_name": "West",
+      "urban_rural_tier": "Metro",
+      "tests": 152294.0,
+      "positives": 11820.0,
+      "positivity_pct": 7.76
+    },
+    {
+      "facility_id": "FAC-007",
+      "facility_name": "South Semi-Urban Community General Hospital",
+      "region_name": "South",
+      "urban_rural_tier": "Semi-Urban",
+      "tests": 61455.0,
+      "positives": 4759.0,
+      "positivity_pct": 7.74
+    },
+    {
+      "facility_id": "FAC-022",
+      "facility_name": "Coastal Urban Regional Medical Center",
+      "region_name": "Coastal",
+      "urban_rural_tier": "Urban",
+      "tests": 101098.0,
+      "positives": 7827.0,
+      "positivity_pct": 7.74
+    },
+    {
+      "facility_id": "FAC-006",
+      "facility_name": "South Urban Regional Medical Center",
+      "region_name": "South",
+      "urban_rural_tier": "Urban",
+      "tests": 100119.0,
+      "positives": 7747.0,
+      "positivity_pct": 7.74
+    }
+  ],
+  "bottom_5_positivity_facilities": [
+    {
+      "facility_id": "FAC-023",
+      "facility_name": "Coastal Semi-Urban Community General Hospital",
+      "region_name": "Coastal",
+      "urban_rural_tier": "Semi-Urban",
+      "tests": 61831.0,
+      "positives": 4723.0,
+      "positivity_pct": 7.64
+    },
+    {
+      "facility_id": "FAC-011",
+      "facility_name": "East Semi-Urban Community General Hospital",
+      "region_name": "East",
+      "urban_rural_tier": "Semi-Urban",
+      "tests": 61488.0,
+      "positives": 4695.0,
+      "positivity_pct": 7.64
+    },
+    {
+      "facility_id": "FAC-010",
+      "facility_name": "East Urban Regional Medical Center",
+      "region_name": "East",
+      "urban_rural_tier": "Urban",
+      "tests": 100444.0,
+      "positives": 7646.0,
+      "positivity_pct": 7.61
+    },
+    {
+      "facility_id": "FAC-018",
+      "facility_name": "Central Urban Regional Medical Center",
+      "region_name": "Central",
+      "urban_rural_tier": "Urban",
+      "tests": 101201.0,
+      "positives": 7689.0,
+      "positivity_pct": 7.6
+    },
+    {
+      "facility_id": "FAC-001",
+      "facility_name": "North Metro Tertiary Hospital",
+      "region_name": "North",
+      "urban_rural_tier": "Metro",
+      "tests": 150699.0,
+      "positives": 11443.0,
+      "positivity_pct": 7.59
+    }
+  ],
+  "optional_baseline_model": {
+    "note": "Optional baseline stretch model describing associations in synthetic data only; not for individual clinical decisions.",
+    "model": "LogisticRegression(class_weight='balanced')",
+    "test_size": 3735,
+    "positive_class_rate_pct": 13.76,
+    "precision": 0.3209,
+    "recall": 0.7218,
+    "f1_score": 0.4443,
+    "pr_auc": 0.4629,
+    "roc_auc": 0.8133,
+    "top_associations": [
+      {
+        "feature": "age_group_65+",
+        "log_odds_coef": 1.1625
+      },
+      {
+        "feature": "symptom_severity_score",
+        "log_odds_coef": 0.701
+      },
+      {
+        "feature": "comorbidity_tier_High (3+)",
+        "log_odds_coef": 0.638
+      },
+      {
+        "feature": "vaccination_tier_Unvaccinated",
+        "log_odds_coef": 0.6224
+      },
+      {
+        "feature": "transmission_channel_Healthcare-Associated",
+        "log_odds_coef": 0.6081
+      },
+      {
+        "feature": "age_group_50-64",
+        "log_odds_coef": 0.5098
+      },
+      {
+        "feature": "transmission_channel_Travel-Imported",
+        "log_odds_coef": -0.3514
+      },
+      {
+        "feature": "vaccination_tier_Fully Vaccinated",
+        "log_odds_coef": -0.3862
+      },
+      {
+        "feature": "vaccination_tier_Boosted",
+        "log_odds_coef": -0.4165
+      },
+      {
+        "feature": "age_group_0-17",
+        "log_odds_coef": -0.7732
+      },
+      {
+        "feature": "comorbidity_tier_None",
+        "log_odds_coef": -0.7744
+      },
+      {
+        "feature": "age_group_18-34",
+        "log_odds_coef": -0.8118
+      }
+    ]
+  }
+}

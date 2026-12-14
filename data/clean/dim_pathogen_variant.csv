@@ -1,0 +1,7 @@
+variant_id,disease_name,variant_name,variant_lineage,transmissibility_index,severity_weight,emergence_quarter
+VAR-01,COVID-19,Omicron JN.1,JN.1,1.18,1.05,2024-Q1
+VAR-02,COVID-19,Omicron KP.2,KP.2,1.28,0.92,2024-Q2
+VAR-03,COVID-19,Omicron XEC,XEC,1.36,1.0,2024-Q4
+VAR-04,Influenza-A,Influenza H1N1,A/H1N1,1.1,1.12,2024-Q1
+VAR-05,Influenza-A,Influenza H3N2,A/H3N2,1.16,1.18,2024-Q4
+VAR-06,RSV,RSV-A/B,RSV-AB,1.04,1.24,2024-Q1

@@ -1,0 +1,131 @@
+// ============================================================================
+// Power BI DAX Measures Library
+// Project: COVID-19 & Respiratory Disease Trend Analysis
+// Model: Conformed Star Schema (FACT_DISEASE_CASES, FACT_DAILY_TESTING, 5 DIM_*)
+// Note: Active relationship DIM_DATE[date_key] -> FACT_DISEASE_CASES[report_date_key]
+// ============================================================================
+
+// 1. Core Volume & Outcome Counts
+Total Confirmed Cases =
+COUNTROWS(FACT_DISEASE_CASES)
+
+Hospitalized Cases =
+CALCULATE(
+    COUNTROWS(FACT_DISEASE_CASES),
+    FACT_DISEASE_CASES[is_hospitalized] = 1
+)
+
+ICU Admitted Cases =
+CALCULATE(
+    COUNTROWS(FACT_DISEASE_CASES),
+    FACT_DISEASE_CASES[is_icu_admitted] = 1
+)
+
+Resolved Cases =
+CALCULATE(
+    COUNTROWS(FACT_DISEASE_CASES),
+    FACT_DISEASE_CASES[case_status] IN {"Recovered", "Deceased"}
+)
+
+Recovered Cases =
+CALCULATE(
+    COUNTROWS(FACT_DISEASE_CASES),
+    FACT_DISEASE_CASES[case_status] = "Recovered"
+)
+
+Deceased Cases =
+CALCULATE(
+    COUNTROWS(FACT_DISEASE_CASES),
+    FACT_DISEASE_CASES[case_status] = "Deceased"
+)
+
+Unresolved Active Cases =
+CALCULATE(
+    COUNTROWS(FACT_DISEASE_CASES),
+    FACT_DISEASE_CASES[case_status] IN {"Hospitalized_Active", "Home_Isolation_Active", "Lost_to_Followup"}
+)
+
+// 2. Epidemiological Rates (Zero-Division Guarded with DIVIDE)
+Hospitalization Rate % =
+DIVIDE([Hospitalized Cases], [Total Confirmed Cases], BLANK()) * 100
+
+ICU Rate Among Hospitalized % =
+DIVIDE([ICU Admitted Cases], [Hospitalized Cases], BLANK()) * 100
+
+Resolved Case Fatality Rate (CFR %) =
+DIVIDE([Deceased Cases], [Resolved Cases], BLANK()) * 100
+
+Resolved Recovery Rate % =
+DIVIDE([Recovered Cases], [Resolved Cases], BLANK()) * 100
+
+// 3. Clinical Key Measures (Legitimate NULLs preserved automatically by AVERAGE/MEDIAN)
+Avg Length of Stay (Days) =
+AVERAGE(FACT_DISEASE_CASES[length_of_stay_days])
+
+Median Length of Stay (Days) =
+MEDIAN(FACT_DISEASE_CASES[length_of_stay_days])
+
+Avg Recovery Days =
+AVERAGE(FACT_DISEASE_CASES[recovery_days])
+
+Avg Viral Load (Ct) =
+AVERAGE(FACT_DISEASE_CASES[viral_load_ct])
+
+Avg Treatment Cost (USD) =
+AVERAGE(FACT_DISEASE_CASES[treatment_cost_usd])
+
+// 4. Daily Testing & Healthcare Capacity Measures (Secondary Grain: FACT_DAILY_TESTING)
+Total Tests Conducted =
+SUM(FACT_DAILY_TESTING[tests_conducted])
+
+Total Positive Tests =
+SUM(FACT_DAILY_TESTING[positive_tests])
+
+Test Positivity Rate % =
+DIVIDE([Total Positive Tests], [Total Tests Conducted], BLANK()) * 100
+
+Avg ICU Occupancy % =
+VAR AvgOccupied = AVERAGE(FACT_DAILY_TESTING[icu_beds_occupied])
+VAR AvgCapacity = AVERAGE(DIM_REGION_FACILITY[icu_bed_capacity])
+RETURN
+DIVIDE(AvgOccupied, AvgCapacity, BLANK()) * 100
+
+// 5. Population-Normalized Incidence Rate
+Catchment Population =
+SUMX(
+    VALUES(DIM_REGION_FACILITY[facility_id]),
+    CALCULATE(MAX(DIM_REGION_FACILITY[catchment_population]))
+)
+
+Incidence per 100k Population =
+DIVIDE([Total Confirmed Cases], [Catchment Population], BLANK()) * 100000
+
+// 6. Time Intelligence & Rolling Trends (Requires DIM_DATE marked as Date Table on [full_date])
+Previous Period Cases (MoM) =
+CALCULATE(
+    [Total Confirmed Cases],
+    DATEADD(DIM_DATE[full_date], -1, MONTH)
+)
+
+MoM Case Growth % =
+VAR PrevCases = [Previous Period Cases (MoM)]
+RETURN
+DIVIDE([Total Confirmed Cases] - PrevCases, PrevCases, BLANK()) * 100
+
+7-Day Rolling Avg Cases =
+VAR MaxDate = MAX(DIM_DATE[full_date])
+VAR WindowDates =
+    DATESINPERIOD(DIM_DATE[full_date], MaxDate, -7, DAY)
+RETURN
+DIVIDE(
+    CALCULATE([Total Confirmed Cases], WindowDates),
+    COUNTROWS(WindowDates),
+    BLANK()
+)
+
+// 7. Role-Playing Date Measure (Inactive Relationship on outcome_date_key)
+Cases Resolved by Outcome Date =
+CALCULATE(
+    [Resolved Cases],
+    USERELATIONSHIP(DIM_DATE[date_key], FACT_DISEASE_CASES[outcome_date_key])
+)

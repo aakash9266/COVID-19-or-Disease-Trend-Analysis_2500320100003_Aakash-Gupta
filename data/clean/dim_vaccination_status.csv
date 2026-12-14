@@ -1,0 +1,5 @@
+vax_status_id,vaccination_tier,doses_received,booster_flag,protection_factor
+VAX-01,Unvaccinated,0,N,0.0
+VAX-02,Partial,1,N,0.35
+VAX-03,Fully Vaccinated,2,N,0.62
+VAX-04,Boosted,3,Y,0.78
